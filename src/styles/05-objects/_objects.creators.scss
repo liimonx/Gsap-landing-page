@@ -1,0 +1,53 @@
+.o-creators {
+    position: relative;
+    overflow: hidden;
+
+    @include media-breakpoint-down(md) {
+        padding-bottom: rem(50px);
+    }
+
+    &__container {
+        @include make-container();
+        @include make-container-max-widths();
+    }
+
+    &__row {
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: row-reverse;
+        justify-content: center;
+
+        @include media-breakpoint-down(lg) {
+            align-items: center;
+        }
+    }
+
+    &__col {
+        width: 100%;
+
+        @include media-breakpoint-up(lg) {
+            width: 50%;
+        }
+
+        @include media-breakpoint-up(xl) {
+            &--heading {
+                width: rem(489px);
+                padding-top: 7rem;
+            }
+            &--content {
+                width: rem(1200px  - 489px);
+            }
+
+        }
+
+        @include media-breakpoint-up(xxl) {
+            &--heading {
+                width: rem(589px);
+                padding-top: 22.5rem;
+            }
+            &--content {
+                width: rem(1326px  - 589px);
+            }
+        }
+    }
+}

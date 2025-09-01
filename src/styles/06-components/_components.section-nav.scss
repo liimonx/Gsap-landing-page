@@ -1,0 +1,30 @@
+.c-section-nav {
+    position: fixed;
+    top: 50%;
+    right: rem(33px);
+    transform: translateY(-50%);
+    z-index: 1100;
+
+    @include media-breakpoint-down(sm) {
+        display: none;
+    }
+
+    &__item {
+        width: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: rem(23px);
+        line-height: rem(35px);
+        font-weight: $font-weight-bold;
+        cursor: pointer;
+
+        &+& {
+            margin-top: rem(20px);
+        }
+    }
+
+    &__icon-angle {
+        visibility: hidden;
+    }
+}

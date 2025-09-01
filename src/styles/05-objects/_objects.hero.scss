@@ -1,0 +1,63 @@
+.o-hero {
+    height: calc(100vh);
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: {
+        bottom: rem(51px);
+    }
+
+    @include media-breakpoint-down(lg) {
+        height: rem(700px);
+    }
+
+    &__overlay {
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 289px;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.0001) 0.05%, #000000 100%);
+        opacity: 0.75;
+        transform: rotate(-180deg);;
+        z-index: 1;
+        will-change: transform;
+    }
+
+    &__content {
+        @include make-container();
+
+        position: relative;
+        display: grid;
+        place-items: center;
+        max-width: rem(422px + $grid-gutter-width);
+        text-align: center;
+        z-index: 2;
+    }
+
+    &__title {
+        line-height: $h1-font-size;
+        letter-spacing: -1.5px;
+
+        @include media-breakpoint-down(xs) {
+            font-size: rem(40px);
+            line-height:  rem(40px);
+        }
+    }
+
+    &__sub {
+        font-size: rem(23px);
+        line-height: rem(35px);
+        font-weight: $font-weight-bold;
+        margin-top: rem(22px);
+        margin-bottom: 0;
+
+        @include media-breakpoint-down(sm) {
+            font-size: rem(20px);
+            line-height: rem(28px);
+            margin-top: rem(15px);
+        }
+    }
+
+    &__btn {
+        margin-top: rem(30px);
+    }
+}

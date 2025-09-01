@@ -1,0 +1,137 @@
+.o-footer {
+    position: relative;
+    padding-bottom: rem(53px);
+    display: flex;
+    align-items: flex-end;
+
+    @include media-breakpoint-down(md) {
+        padding-top: rem(30px);
+        padding-bottom: rem(20px);
+    }
+
+    &__bg {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: flex-end;
+
+        @include media-breakpoint-up(lg) {
+            inset: 0 -20px 0 -20px;
+        }
+    }
+
+    &__bg-image {
+        width: 100%;
+        position: relative;
+        will-change: transform;
+
+        &--back {
+            position: absolute;
+            bottom: 0;
+            z-index: 2;
+
+            @include media-breakpoint-down(md) {
+                height: 100%;
+                object-fit: cover;
+                z-index: 3;
+            }
+        }
+
+        &--front {
+            z-index: 4;
+        }
+    }
+
+    &__lights {
+        position: absolute;
+        top: -60px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 3;
+
+        @include media-breakpoint-down(md) {
+            z-index: 2;
+        }
+
+    }
+
+    &__container {
+        @include make-container();
+        @include make-container-max-widths();
+
+        position: relative;
+        z-index: 5;
+        will-change: transform;
+    }
+
+    &__row {
+        display: flex;
+        flex-wrap: wrap;
+
+        justify-content: space-between;
+    }
+
+    &__col {
+        @include media-breakpoint-down(md) {
+            width: 100%;
+        }
+    }
+
+    &__brand {
+        display: flex;
+        margin-top: rem(10px);
+
+        @include media-breakpoint-up(lg) {
+            justify-content: flex-end;
+        }
+    }
+
+    &__separator {
+        width: 100%;
+        height: rem(2px);
+        margin: {
+            top: rem(39px);
+            bottom: rem(30px)
+        }
+        background-color: $white;
+
+        @include media-breakpoint-down(md) {
+            margin: rem(20px) 0;
+        }
+    }
+
+    &__sayhello {
+        display: flex;
+        flex-wrap: wrap;
+        font-size: rem(14px);
+        line-height: rem(24px);
+        font-weight: $font-weight-bold;
+
+        @include media-breakpoint-down(xs) {
+            margin-bottom: rem(10px);
+
+            font-size: rem(12px);
+            line-height: rem(18px);
+        }
+    }
+
+    &__sayhello-separator {
+        margin: 0 rem(15px);
+    }
+
+    &__sayhello-text {
+        display: flex;
+        align-items: center;
+    }
+
+    &__sayhello-icon {
+        margin-right: 15px;
+
+    }
+
+    &__language {
+        display: flex;
+        align-items: center;
+        color: $primary;
+    }
+}

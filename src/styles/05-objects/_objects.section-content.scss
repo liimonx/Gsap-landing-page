@@ -1,0 +1,79 @@
+.o-section-content {
+    $root: &;
+
+    position: relative;
+    padding-top: rem(125px);
+    z-index: 2;
+
+    // &__images {
+    //     // display: flex;
+    // }
+
+    @include media-breakpoint-down(lg) {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+
+    }
+
+
+
+    &__wrapper {
+        margin-top: rem(150px);
+
+
+        @include media-breakpoint-up(xl) {
+            margin-top: rem(209px);
+            transform: translateX(rem(-180px));
+        }
+    }
+
+    &--creators {
+        padding-top: 70px;
+
+        @include media-breakpoint-up(lg) {
+            padding-top: rem(243px);
+        }
+
+        @include media-breakpoint-up(xl) {
+            #{$root}__wrapper {
+                margin-top: rem(226px);
+                transform: translateX(rem(120px));
+            }
+        }
+
+
+
+        #{$root}__images {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+        }
+    }
+
+    &--team {
+        padding-top: 70px;
+
+        @include media-breakpoint-up(lg) {
+            padding-top: rem(243px);
+        }
+
+        @include media-breakpoint-up(xl) {
+            #{$root}__wrapper {
+                margin-top: rem(226px);
+                transform: translateX(rem(-120px));
+            }
+        }
+
+
+
+        #{$root}__images {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+        }
+    }
+}

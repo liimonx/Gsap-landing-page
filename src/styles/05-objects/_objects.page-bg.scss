@@ -1,0 +1,73 @@
+.o-page-bg {
+    position: absolute;
+    width: calc(100% + 50px);
+    inset: 0;
+    overflow: hidden;
+    z-index: 1;
+    will-change: transform;
+
+
+    @include media-breakpoint-down(md) {
+        width: 100%;
+    }
+
+
+    &__overlay {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        inset: 0;
+        opacity: 0.95;
+        mix-blend-mode: normal;
+        background: linear-gradient(90deg, #000000 0.05%, #4E0262 51.95%, #000000 100%);
+        z-index: 2;
+        will-change: transform;
+    }
+
+    &__image-wrap {
+        position: absolute;
+        width:  3214.69px;
+        height: 5715px ;
+        left: -40%;
+        top: 0px;
+        opacity: 0.81;
+        z-index: 1;
+        will-change: transform;
+    }
+
+    &__image{
+        width: inherit;
+        height: inherit;
+        will-change: transform;
+
+    }
+
+    &__ovals {
+        position: absolute;
+        width: 100%;
+        top: 100vh;
+        z-index: 3;
+
+        &, &>* {
+            will-change: transform;
+        }
+
+    }
+
+    &__conner {
+        position: absolute;
+        width: rem(1440px);
+        height: rem(1440px);
+        right: - rem(309px);
+        top: calc(100vh - 188px);
+        clip-path: polygon(0 0,100% 0,100% 100%,89% 100%,0 12%);
+        opacity: 0.2;
+        z-index: 2;
+         will-change: transform;
+
+    }
+
+    &__conner-image {
+        object-position: 15px 0px;
+    }
+}

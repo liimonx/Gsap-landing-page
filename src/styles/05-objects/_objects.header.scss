@@ -1,0 +1,66 @@
+.o-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    padding: rem(18px) 0;
+    background: rgba($black, 0.4);
+    z-index: map-get($z-layers, header);
+
+    &__container {
+        @include make-container($gutter: 60px);
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__brand {
+        position: relative;
+        z-index: 2;
+
+        @include media-breakpoint-down(sm) {
+            max-width: rem(180px);
+        }
+    }
+
+    &__navbar {
+        overflow: hidden;
+
+        @include media-breakpoint-down(md) {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            flex-direction: column;
+            height: 0px;
+            background: linear-gradient(90deg,#000 .05%,#4e0262 51.95%,#000);
+
+        }
+    }
+
+    &__toggler {
+        position: absolute;
+        top: 50%;
+        right: rem(30px);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 25px;
+        height: 20px;
+        transform: translateY(-50%);
+        overflow: hidden;
+        z-index: 2;
+
+        &>span {
+            display: block;
+            width: 100%;
+            height: rem(3px);
+            border-radius: rem(2px);
+            background-color: $white;
+
+        }
+
+        @include media-breakpoint-up(lg) {
+            display: none;
+        }
+    }
+}

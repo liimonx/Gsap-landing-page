@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Explorer - Rock Star Labs</title>
+    <style>
+        body {
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .header h1 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        .header p {
+            color: #666;
+            margin-top: 0;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 1rem;
+            color: #00c9ff;
+            text-decoration: none;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>HTML Explorer</h1>
+            <p>Explore the components, elements, styles, and scripts from the Rock Star Labs website</p>
+            <a href="index.html" class="back-link">← Back to Home</a>
+        </div>
+        
+        <div id="html-explorer" class="html-explorer">
+            <!-- HTML Explorer will be rendered here -->
+        </div>
+    </div>
+
+    <script>
+        // Wait for the document to load and then initialize the HTML Explorer
+        document.addEventListener('DOMContentLoaded', () => {
+            // The HtmlExplorer component will be included in the main bundle
+            // We'll initialize it after the document is loaded
+            if (window.HtmlExplorer) {
+                const htmlExplorer = new window.HtmlExplorer('#html-explorer');
+                htmlExplorer.init();
+            } else {
+                console.error('HtmlExplorer component not found. Make sure it is properly bundled.');
+                document.getElementById('html-explorer').innerHTML = '<p style="color: red;">Error: Could not load the HTML Explorer component. Please check the console for details.</p>';
+            }
+        });
+    </script>
+</body>
+</html> 

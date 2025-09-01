@@ -1,0 +1,73 @@
+.o-about {
+    position: relative;
+
+    @include media-breakpoint-down(md) {
+        padding-top: rem(50px);
+        padding-bottom: rem(50px);
+    }
+
+    &__overlay {
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: rem(289px);
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.0001) 0.05%, #000000 100%);
+        mix-blend-mode: normal;
+        opacity: 0.75;
+        transform: rotate(-180deg);
+    }
+
+    &__container {
+        @include make-container();
+        @include make-container-max-widths();
+    }
+
+    &__row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+
+        @include media-breakpoint-down(lg) {
+            align-items: center;
+        }
+    }
+
+    &__col {
+        width: 100%;
+
+        @include media-breakpoint-up(lg) {
+            width: 50%;
+        }
+
+
+        @include media-breakpoint-up(xl) {
+            &--heading {
+                width: rem(489px);
+            }
+            &--content {
+                width: rem(1200px  - 489px);
+            }
+
+        }
+
+        @include media-breakpoint-up(xxl) {
+            &--heading {
+                width: 589px;
+            }
+
+            &--content {
+                width: rem(1326px  - 589px);
+            }
+        }
+    }
+
+    @include media-breakpoint-down(md) {
+        .o-section-content {
+            padding-top: 20px;
+        }
+
+        .o-section-content__wrapper {
+            margin-top: 2.375rem;
+        }
+    }
+
+}

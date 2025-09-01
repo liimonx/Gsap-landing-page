@@ -1,0 +1,86 @@
+// 01. Settings
+
+@import '01-settings/settings.config';
+@import '01-settings/setting.fonts';
+@import '01-settings/setting.grid';
+@import '01-settings/settings.animations';
+@import '01-settings/settings.breakpoints';
+@import '01-settings/settings.colors';
+@import '01-settings/settings.spacing';
+@import '01-settings/settings.typography';
+@import '01-settings/settings.z-layers';
+
+// Required bootstrap Files
+@import "~bootstrap/scss/_functions";
+@import "~bootstrap/scss/_variables";
+@import "~bootstrap/scss/_mixins";
+
+// Optional bootstrap Files
+@import "~bootstrap/scss/_reboot";
+@import "~bootstrap/scss/_root";
+@import "~bootstrap/scss/_grid";
+@import "~bootstrap/scss/_type";
+@import "~bootstrap/scss/_transitions";
+
+@import "~locomotive-scroll/src/locomotive-scroll.scss";
+
+// 02.Tools
+@import '02-tools/tools.animations';
+@import '02-tools/tools.clearfix';
+@import '02-tools/tools.hidden';
+@import '02-tools/tools.on-event';
+@import '02-tools/tools.placeholder';
+@import '02-tools/tools.spacing';
+@import '02-tools/tools.object-fit';
+@import '02-tools/tools.rem';
+
+// 03. Generic
+@import '03-generic/generic.selection';
+
+// 04. Elements
+@import '04-elements/elements.all';
+@import '04-elements/elements.body';
+@import '04-elements/elements.html';
+@import '04-elements/elements.links';
+
+// 05. Objects
+
+@import '05-objects/objects.root';
+@import '05-objects/objects.page-bg';
+@import '05-objects/objects.header';
+@import '05-objects/objects.hero';
+@import '05-objects/objects.about';
+@import '05-objects/objects.creators';
+@import '05-objects/objects.section-content';
+@import '05-objects/objects.image-stack';
+@import '05-objects/objects.team';
+@import '05-objects/objects.footer';
+
+
+
+
+// 06. Components
+@import '06-components/components.preloader';
+@import '06-components/components.btn';
+@import '06-components/components.navbar';
+@import '06-components/components.section-heading';
+@import '06-components/components.slanted';
+@import '06-components/components.rotate-block';
+@import '06-components/components.scroller-line';
+@import '06-components/components.address';
+@import '06-components/components.socials';
+@import '06-components/components.lights';
+@import '06-components/components.hero-bg';
+@import '06-components/components.scrollbar';
+@import '06-components/components.bg-shape';
+@import '06-components/components.oval';
+@import '06-components/components.section-nav';
+@import '06-components/components.custom-select';
+@import '06-components/html-explorer';
+
+
+
+// 99. Utilities
+@import '99-utilities/utilities.clearfix';
+@import '99-utilities/utilities.text';
+@import '99-utilities/utilities.visibility';

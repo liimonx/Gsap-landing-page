@@ -1,0 +1,51 @@
+.c-lights{
+
+    &__beams {
+        display: flex;
+        list-style: none;
+        padding-left: 0;
+        margin-bottom: 0;
+    }
+
+    &__beam {
+        position: relative;
+        width: 1px;
+        height: 359px;
+        border: 2px solid #FFFFFF;
+        border-radius: 5px;
+        will-change: transform;
+
+        &::before, &::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: -1;
+            will-change: transform;
+        }
+
+        &::before {
+            border: 10px solid var(--color);
+            filter: blur(27.1828px);
+        }
+
+        &::after {
+            border: 10px solid var(--color);
+            filter: blur(27.1828px);
+        }
+
+        &+& {
+            margin-left: 126px;
+        }
+
+        &--blue {
+            --color: #{$primary};
+        }
+
+        &--red {
+            --color: #{$secondary};
+        }
+    }
+}

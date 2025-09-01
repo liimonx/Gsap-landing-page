@@ -1,0 +1,99 @@
+.c-slanted {
+    $root: &;
+
+    display: block;
+    width: 100%;
+
+    @include media-breakpoint-up(xl) {
+        &[data-direction="left"] {
+            text-align: left;
+            direction: ltr;
+
+            #{$root}__social {
+                &:first-child {
+                    padding-left: 0;
+                }
+
+                &:last-child {
+                    padding-right: 0;
+                }
+
+                &::before {
+                    left: 0;
+                }
+            }
+        }
+
+        &[data-direction="right"] {
+            text-align: right;
+            direction: rtl;
+
+            #{$root}__social {
+                &:first-child {
+                    padding-right: 0;
+                }
+
+                &:last-child {
+                    padding-left: 0;
+                }
+
+                &::before {
+                    right: 0;
+                }
+            }
+        }
+    }
+
+
+
+    &__line {
+
+        font-weight: $font-weight-bold;
+
+        &--title {
+            font-size: rem(23px);
+            line-height: rem(25px);
+
+            &+& {
+                margin-top: rem(12px);
+            }
+        }
+
+        &--sub {
+            margin-top: rem(29px);
+
+            &+& {
+                margin-top: rem(7px);
+            }
+        }
+    }
+
+
+    &__socials {
+        display: flex;
+        align-items: center;
+        list-style: none;
+        margin-top: rem(30px);
+        margin-bottom: 0;
+        padding: 0;
+    }
+
+    &__social {
+        position: relative;
+        font-size: rem(14px);
+        font-weight: $font-weight-bold;
+        padding: 0 rem(12.5px);
+
+
+        &+& {
+            &::before {
+                position: absolute;
+                content: '/';
+                color: $white;
+                top: 0;
+                left: 0;
+                font-weight: $font-weight-bold;
+            }
+        }
+    }
+}

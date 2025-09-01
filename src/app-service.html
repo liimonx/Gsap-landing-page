@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Service - Rock Star Labs</title>
+    <style>
+        .app-service-container {
+            padding: 20px;
+        }
+        
+        .app-service-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .app-service-header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        
+        .app-service-header p {
+            font-size: 18px;
+            color: #666;
+        }
+        
+        .app-service-navigation {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .app-service-nav-item {
+            padding: 10px 20px;
+            margin: 0 10px;
+            background: linear-gradient(135deg, rgba(212, 0, 74, 0.8), rgba(0, 201, 255, 0.8));
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .app-service-nav-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .app-service-section {
+            display: none;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: rgba(20, 20, 20, 0.9);
+            margin-bottom: 30px;
+        }
+        
+        .app-service-section.active {
+            display: block;
+        }
+        
+        .component-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .component-item {
+            background-color: rgba(30, 30, 30, 0.9);
+            border-radius: 8px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .component-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .component-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .component-preview {
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            background-color: rgba(40, 40, 40, 0.7);
+            border-radius: 4px;
+        }
+        
+        .component-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .component-btn {
+            padding: 8px 15px;
+            background: linear-gradient(135deg, #D4004A, #00C9FF);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .component-btn:hover {
+            opacity: 0.9;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin: 20px 0;
+            color: #00C9FF;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body class="o-root">
+    <!-- Preloader -->
+    <div class="c-preloader">
+        <svg width="331" height="331" viewBox="0 0 331 331" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g filter="url(#filter0_f_0_7694)">
+            <rect x="165.5" y="296.621" width="185" height="185" transform="rotate(-135 165.5 296.621)" stroke="url(#paint0_linear_0_7694)" stroke-width="10"/>
+            </g>
+            <defs>
+            <filter id="filter0_f_0_7694" x="0.43144" y="0.737593" width="330.137" height="330.138" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+            <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+            <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+            <feGaussianBlur stdDeviation="13.5914" result="effect1_foregroundBlur_0_7694"/>
+            </filter>
+            <linearGradient id="paint0_linear_0_7694" x1="73" y1="390.851" x2="261.459" y2="575.851" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#D4004A"/>
+            <stop offset="0.412647" stop-color="#D4004A" stop-opacity="0.01"/>
+            <stop offset="0.593059" stop-color="#00C9FF" stop-opacity="0.01"/>
+            <stop offset="1" stop-color="#00C9FF"/>
+            </linearGradient>
+            </defs>
+        </svg>
+    </div>
+
+    <!-- Header -->
+    <header class="o-header">
+        <div class="o-header__container">
+            <a href="index.html" class="o-header__brand">
+                <img src="./images/svgs/logo.svg" alt="LOGO">
+            </a>
+            
+            <div class="o-header__toggler">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Background -->
+    <div class="o-page-bg">
+        <div class="o-page-bg__overlay"></div>
+        <div class="o-page-bg__image-wrap" data-scroll data-scroll-speed="-2.75">
+            <img src="./images/page-bg-image.png" alt="Background Image" class="o-page-bg__image">
+        </div>
+        
+        <div class="o-page-bg__combinedShape c-bg-shape">
+            <div class="c-bg-shape__inner" data-scroll data-scroll-speed="-3.75"></div>
+        </div>
+    </div>
+
+    <!-- App Service Content -->
+    <div class="app-service-container">
+        <div class="app-service-header">
+            <h1>Rock Star Labs - App Service</h1>
+            <p>Manage and control components, styles, and animations</p>
+            <a href="index.html" class="back-link">← Back to Home</a>
+        </div>
+
+        <div class="app-service-navigation">
+            <button class="app-service-nav-item" data-target="components">Components</button>
+            <button class="app-service-nav-item" data-target="styles">Styles</button>
+            <button class="app-service-nav-item" data-target="animations">Animations</button>
+            <button class="app-service-nav-item" data-target="settings">Settings</button>
+        </div>
+
+        <!-- Components Section -->
+        <div id="components-section" class="app-service-section active">
+            <h2 style="color: white; margin-bottom: 20px;">UI Components</h2>
+            <div class="component-grid">
+                <!-- Buttons -->
+                <div class="component-item">
+                    <h3 class="component-title">Buttons</h3>
+                    <div class="component-preview" id="button-preview">
+                        <div class="c-btn">
+                            <svg class="c-btn__icon" width="26" height="19" viewBox="0 0 26 19" fill="none">
+                                <path d="M24.3281 0.25H23.9375V1.22656C23.9375 1.56836 23.6445 1.8125 23.3516 1.8125H21.3984C21.0566 1.8125 20.8125 1.56836 20.8125 1.22656V0.25H5.1875V1.22656C5.1875 1.56836 4.89453 1.8125 4.60156 1.8125H2.64844C2.30664 1.8125 2.0625 1.56836 2.0625 1.22656V0.25H1.67188C0.988281 0.25 0.5 0.787109 0.5 1.42188V17.8281C0.5 18.5117 0.988281 19 1.67188 19H2.0625V18.0234C2.0625 17.7305 2.30664 17.4375 2.64844 17.4375H4.60156C4.89453 17.4375 5.1875 17.7305 5.1875 18.0234V19H20.8125V18.0234C20.8125 17.7305 21.0566 17.4375 21.3984 17.4375H23.3516C23.6445 17.4375 23.9375 17.7305 23.9375 18.0234V19H24.3281C24.9629 19 25.5 18.5117 25.5 17.8281V1.42188C25.5 0.787109 24.9629 0.25 24.3281 0.25Z" fill="white"/>
+                            </svg>
+                            <svg class="c-btn__bg" xmlns="http://www.w3.org/2000/svg" width="62" height="62" fill="none"><rect class="c-btn__bg-rect" x="31" y="66.356" width="50" height="50" rx="16" transform="rotate(-135 31 66.356)" stroke="url(#a)" stroke-width="4"/><defs><linearGradient id="a" x1="6" y1="91.823" x2="56.935" y2="141.823" gradientUnits="userSpaceOnUse"><stop stop-color="#D4004A"/><stop offset=".4" stop-color="#D4004A" stop-opacity=".01"/><stop offset=".595" stop-color="#00C9FF" stop-opacity=".01"/><stop offset=".999" stop-color="#00C9FF"/></linearGradient></defs></svg>
+                        </div>
+                    </div>
+                    <div class="component-actions">
+                        <button class="component-btn" data-action="customize" data-component="button">Customize</button>
+                        <button class="component-btn" data-action="copy" data-component="button">Copy Code</button>
+                    </div>
+                </div>
+
+                <!-- Navbar -->
+                <div class="component-item">
+                    <h3 class="component-title">Navigation</h3>
+                    <div class="component-preview" id="navbar-preview">
+                        <div class="c-navbar" style="transform: scale(0.7);">
+                            <ul class="c-navbar__list">
+                                <li class="c-navbar__item">
+                                    <div class="c-navbar__item-count">01</div>
+                                    <div class="c-navbar__item-text">
+                                        <div class="c-navbar__item-text-1">About</div>
+                                        <div class="c-navbar__item-text-2">About</div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="component-actions">
+                        <button class="component-btn" data-action="customize" data-component="navbar">Customize</button>
+                        <button class="component-btn" data-action="copy" data-component="navbar">Copy Code</button>
+                    </div>
+                </div>
+
+                <!-- Section Nav -->
+                <div class="component-item">
+                    <h3 class="component-title">Section Navigation</h3>
+                    <div class="component-preview" id="sectionnav-preview">
+                        <div class="c-section-nav" style="transform: scale(0.7);">
+                            <div class="c-section-nav__item">
+                                <div class="c-section-nav__count">01</div>
+                                <svg class="c-section-nav__icon" width="15" height="23" viewBox="0 0 15 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path class="c-section-nav__icon-line" d="M2.08301 0.0678711L9.05322 18H7.14893L0.178711 0.0678711H2.08301Z" fill="white"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="component-actions">
+                        <button class="component-btn" data-action="customize" data-component="sectionnav">Customize</button>
+                        <button class="component-btn" data-action="copy" data-component="sectionnav">Copy Code</button>
+                    </div>
+                </div>
+
+                <!-- Slanted -->
+                <div class="component-item">
+                    <h3 class="component-title">Slanted Text</h3>
+                    <div class="component-preview" id="slanted-preview">
+                        <div class="c-slanted" data-direction="left" style="transform: scale(0.6);">
+                            <p class="c-slanted__line c-slanted__line--title">Lorem ipsum dolor</p>
+                            <p class="c-slanted__line c-slanted__line--sub">Consectetur adipiscing</p>
+                        </div>
+                    </div>
+                    <div class="component-actions">
+                        <button class="component-btn" data-action="customize" data-component="slanted">Customize</button>
+                        <button class="component-btn" data-action="copy" data-component="slanted">Copy Code</button>
+                    </div>
+                </div>
+
+                <!-- Lights -->
+                <div class="component-item">
+                    <h3 class="component-title">Lights Effect</h3>
+                    <div class="component-preview" id="lights-preview">
+                        <div class="c-lights" style="transform: scale(0.5);">
+                            <ul class="c-lights__beams">
+                                <li class="c-lights__beam c-lights__beam--red c-lights__beam--1"></li>
+                                <li class="c-lights__beam c-lights__beam--blue c-lights__beam--4"></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="component-actions">
+                        <button class="component-btn" data-action="customize" data-component="lights">Customize</button>
+                        <button class="component-btn" data-action="copy" data-component="lights">Copy Code</button>
+                    </div>
+                </div>
+
+                <!-- Ovals -->
+                <div class="component-item">
+                    <h3 class="component-title">Oval Decoration</h3>
+                    <div class="component-preview" id="oval-preview">
+                        <div class="c-oval" style="transform: scale(0.5);">
+                            <div class="c-oval__group c-oval__group--1">
+                                <div class="c-oval__item"></div>
+                                <div class="c-oval__item"></div>
+                                <div class="c-oval__item"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="component-actions">
+                        <button class="component-btn" data-action="customize" data-component="oval">Customize</button>
+                        <button class="component-btn" data-action="copy" data-component="oval">Copy Code</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Styles Section -->
+        <div id="styles-section" class="app-service-section">
+            <h2 style="color: white; margin-bottom: 20px;">Style Management</h2>
+            <div class="component-grid">
+                <!-- Color Scheme -->
+                <div class="component-item">
+                    <h3 class="component-title">Color Scheme</h3>
+                    <div class="component-preview" id="colorscheme-preview">
+                        <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
+                            <div style="width: 50px; height: 50px; background-color: #D4004A; border-radius: 5px;"></div>
+                            <div style="width: 50px; height: 50px; background-color: #00C9FF; border-radius: 5px;"></div>
+                            <div style="width: 50px; height: 50px; background-color: #FFFFFF; border-radius: 5px;"></div>
+                            <div style="width: 50px; height: 50px; background-color: #333333; border-radius: 5px;"></div>
+                        </div>
+                    </div>
+                    <div class="component-actions">
+                        <button class="component-btn" data-action="customize" data-component="colorscheme">Customize</button>
+                        <button class="component-btn" data-action="copy" data-component="colorscheme">Export CSS</button>
+                    </div>
+                </div>
+
+                <!-- Typography -->
+                <div class="component-item">
+                    <h3 class="component-title">Typography</h3>
+                    <div class="component-preview" id="typography-preview" style="flex-direction: column;">
+                        <p style="font-size: 24px; margin: 5px 0; color: white;">Heading</p>
+                        <p style="font-size: 16px; margin: 5px 0; color: white;">Body Text</p>
+                        <p style="font-size: 14px; margin: 5px 0; color: white;">Caption</p>
+                    </div>
+                    <div class="component-actions">
+                        <button class="component-btn" data-action="customize" data-component="typography">Customize</button>
+                        <button class="component-btn" data-action="copy" data-component="typography">Export CSS</button>
+                    </div>
+                </div>
+
+                <!-- Spacing -->
+                <div class="component-item">
+                    <h3 class="component-title">Spacing System</h3>
+                    <div class="component-preview" id="spacing-preview">
+                        <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+                            <div style="width: 80%; height: 10px; background-color: white; border-radius: 5px;"></div>
+                            <div style="width: 60%; height: 10px; background-color: white; border-radius: 5px;"></div>
+                            <div style="width: 40%; height: 10px; background-color: white; border-radius: 5px;"></div>
+                        </div>
+                    </div>
+                    <div class="component-actions">
+                        <button class="component-btn" data-action="customize" data-component="spacing">Customize</button>
+                        <button class="component-btn" data-action="copy" data-component="spacing">Export CSS</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Animations Section -->
+        <div id="animations-section" class="app-service-section">
+            <h2 style="color: white; margin-bottom: 20px;">Animation Controls</h2>
+            <div class="component-grid">
+                <!-- Smooth Scroll -->
+                <div class="component-item">
+                    <h3 class="component-title">Smooth Scroll</h3>
+                    <div class="component-preview" id="smoothscroll-preview">
+                        <div style="width: 10px; height: 100px; background: linear-gradient(to bottom, #D4004A, #00C9FF); border-radius: 5px;"></div>
+                    </div>
+                    <div class="component-actions">
+                        <button class="component-btn" data-action="customize" data-component="smoothscroll">Customize</button>
+                        <button class="component-btn" data-action="copy" data-component="smoothscroll">Copy Code</button>
+                    </div>
+                </div>
+
+                <!-- Parallax Effect -->
+                <div class="component-item">
+                    <h3 class="component-title">Parallax Effect</h3>
+                    <div class="component-preview" id="parallax-preview">
+                        <div style="position: relative; width: 100px; height: 100px;">
+                            <div style="position: absolute; width: 80px; height: 80px; background-color: rgba(212, 0, 74, 0.5); border-radius: 8px; left: 0; top: 0;"></div>
+                            <div style="position: absolute; width: 80px; height: 80px; background-color: rgba(0, 201, 255, 0.5); border-radius: 8px; right: 0; bottom: 0;"></div>
+                        </div>
+                    </div>
+                    <div class="component-actions">
+                        <button class="component-btn" data-action="customize" data-component="parallax">Customize</button>
+                        <button class="component-btn" data-action="copy" data-component="parallax">Copy Code</button>
+                    </div>
+                </div>
+
+                <!-- Rotation Animation -->
+                <div class="component-item">
+                    <h3 class="component-title">Rotation Animation</h3>
+                    <div class="component-preview" id="rotation-preview">
+                        <div class="c-rotate-block" style="transform: scale(0.7);">
+                            <div class="c-rotate-block__inner">
+                                <div style="width: 80px; height: 80px; background-color: #D4004A; border-radius: 8px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="component-actions">
+                        <button class="component-btn" data-action="customize" data-component="rotation">Customize</button>
+                        <button class="component-btn" data-action="copy" data-component="rotation">Copy Code</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Section -->
+        <div id="settings-section" class="app-service-section">
+            <h2 style="color: white; margin-bottom: 20px;">App Settings</h2>
+            <div style="background-color: rgba(40, 40, 40, 0.7); border-radius: 8px; padding: 20px;">
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; color: white; margin-bottom: 10px;">Theme Mode</label>
+                    <select id="theme-mode" style="width: 100%; padding: 10px; background-color: #333; color: white; border: 1px solid #555; border-radius: 4px;">
+                        <option value="dark">Dark Mode</option>
+                        <option value="light">Light Mode</option>
+                    </select>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; color: white; margin-bottom: 10px;">Animation Speed</label>
+                    <input type="range" id="animation-speed" min="0.5" max="2" step="0.1" value="1" style="width: 100%;">
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; color: white; margin-bottom: 10px;">Preloader</label>
+                    <div style="display: flex; align-items: center;">
+                        <input type="checkbox" id="show-preloader" checked style="margin-right: 10px;">
+                        <label for="show-preloader" style="color: white;">Show preloader on page load</label>
+                    </div>
+                </div>
+                
+                <div>
+                    <button id="save-settings" class="component-btn" style="width: 100%; padding: 12px;">Save Settings</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation functionality
+            const navItems = document.querySelectorAll('.app-service-nav-item');
+            const sections = document.querySelectorAll('.app-service-section');
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const target = this.getAttribute('data-target');
+                    
+                    // Hide all sections
+                    sections.forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    
+                    // Show target section
+                    document.getElementById(`${target}-section`).classList.add('active');
+                    
+                    // Highlight active nav item
+                    navItems.forEach(navItem => {
+                        navItem.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                });
+            });
+            
+            // Component action buttons
+            const actionButtons = document.querySelectorAll('[data-action]');
+            
+            actionButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const action = this.getAttribute('data-action');
+                    const component = this.getAttribute('data-component');
+                    
+                    if (action === 'copy') {
+                        // Simulate copying code
+                        alert(`Code for ${component} component copied to clipboard!`);
+                    } else if (action === 'customize') {
+                        // Show customization options
+                        alert(`Customize options for ${component} component would appear here!`);
+                    }
+                });
+            });
+            
+            // Settings save button
+            const saveSettingsBtn = document.getElementById('save-settings');
+            
+            if (saveSettingsBtn) {
+                saveSettingsBtn.addEventListener('click', function() {
+                    const themeMode = document.getElementById('theme-mode').value;
+                    const animationSpeed = document.getElementById('animation-speed').value;
+                    const showPreloader = document.getElementById('show-preloader').checked;
+                    
+                    // Save settings to localStorage or API
+                    console.log('Settings saved:', {
+                        themeMode,
+                        animationSpeed,
+                        showPreloader
+                    });
+                    
+                    alert('Settings saved successfully!');
+                });
+            }
+            
+            // Initialize animations for previews
+            initAnimations();
+        });
+        
+        function initAnimations() {
+            // Initialize rotation animation
+            const rotateBlock = document.querySelector('.c-rotate-block__inner');
+            if (rotateBlock) {
+                let rotation = 0;
+                setInterval(() => {
+                    rotation += 0.5;
+                    rotateBlock.style.transform = `rotate(${rotation}deg)`;
+                }, 50);
+            }
+            
+            // Parallax effect simulation
+            const parallaxPreview = document.getElementById('parallax-preview');
+            if (parallaxPreview) {
+                let offset = 0;
+                let direction = 1;
+                
+                setInterval(() => {
+                    offset += (0.5 * direction);
+                    if (offset > 10 || offset < 0) {
+                        direction *= -1;
+                    }
+                    
+                    const layers = parallaxPreview.querySelectorAll('div > div');
+                    if (layers[0]) layers[0].style.transform = `translateY(${offset}px)`;
+                    if (layers[1]) layers[1].style.transform = `translateY(${-offset}px)`;
+                }, 50);
+            }
+        }
+    </script>
+</body>
+</html> 

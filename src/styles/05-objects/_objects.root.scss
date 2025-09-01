@@ -1,0 +1,14 @@
+.o-root {
+    display: block;
+    position: relative;
+
+    &__sections {
+        position: relative;
+        z-index: 2;
+    }
+}
+
+
+.smooth-scroll {
+    will-change: transform;
+}

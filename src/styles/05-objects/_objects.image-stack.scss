@@ -1,0 +1,78 @@
+.o-image-stack {
+    position: relative;
+    display: grid;
+    place-items: center;
+
+    &__image {
+        transform: translate(-50%, -50%);
+
+        &:not(.o-image-stack__image--main) {
+            position: absolute;
+        }
+
+        &--main {
+            z-index: 5;
+        }
+
+        &--1 {
+            top: -174px;
+            left: calc(50% + 48px);
+
+            @include media-breakpoint-down(lg) {
+                top: -92px;
+                left: calc(50% + 33px);
+            }
+
+            @include media-breakpoint-down(xs) {
+                top: -78px;
+                left: calc(50% + 26px);
+            }
+        }
+
+        &--2 {
+            bottom: -48px;
+            left: calc(50% + 174px);
+
+            @include media-breakpoint-down(lg) {
+                bottom: -26px;
+                left: calc(50% + 97px);
+            }
+
+            @include media-breakpoint-down(xs) {
+                bottom: -38px;
+                left: calc(50% + 66px);
+            }
+        }
+
+        &--3 {
+            bottom: -174px;
+            right: calc(50% + 48px);
+
+            @include media-breakpoint-down(lg) {
+                bottom: -96px;
+                right: calc(50% + 28px);
+            }
+
+            @include media-breakpoint-down(xs) {
+                bottom: -76px;
+            }
+        }
+
+        &--4 {
+            top: -54px;
+            left: -174px;
+
+            @include media-breakpoint-down(lg) {
+                top: -27px;
+                left: -96px;
+            }
+
+            @include media-breakpoint-down(xs) {
+                top: -39px;
+                left: -81px;
+            }
+        }
+
+
+    }
+}

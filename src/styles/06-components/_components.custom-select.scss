@@ -1,0 +1,71 @@
+/*the container must be positioned relative:*/
+.custom-select {
+    position: relative;
+}
+
+.custom-select select {
+    display: none;
+    /*hide original SELECT element:*/
+}
+
+
+/*style the arrow inside the select element:*/
+.select-selected:after {
+    position: absolute;
+    content: "";
+    width: 20px;
+    height: 10px;
+    top: 50%;
+    right: 0px;
+    transform: translateY(-50%);
+    background-image: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgiIGhlaWdodD0iMTEiIHZpZXdCb3g9IjAgMCAxOCAxMSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTguMzM1OTQgMTAuNDIxOUM4LjY4NzUgMTAuNzczNCA5LjI3MzQ0IDEwLjc3MzQgOS42MjUgMTAuNDIxOUwxNy4yNDIyIDIuODQzNzVDMTcuNTkzOCAyLjQ1MzEyIDE3LjU5MzggMS44NjcxOSAxNy4yNDIyIDEuNTE1NjJMMTYuMzQzOCAwLjYxNzE4OEMxNS45OTIyIDAuMjY1NjI1IDE1LjQwNjIgMC4yNjU2MjUgMTUuMDE1NiAwLjYxNzE4OEw5IDYuNjMyODFMMi45NDUzMSAwLjYxNzE4OEMyLjU1NDY5IDAuMjY1NjI1IDEuOTY4NzUgMC4yNjU2MjUgMS42MTcxOSAwLjYxNzE4OEwwLjcxODc1IDEuNTE1NjJDMC4zNjcxODggMS44NjcxOSAwLjM2NzE4OCAyLjQ1MzEyIDAuNzE4NzUgMi44NDM3NUw4LjMzNTk0IDEwLjQyMTlaIiBmaWxsPSIjMDBDOUZGIi8+Cjwvc3ZnPgo=);
+    background-repeat: no-repeat;
+    object-position: center;
+    transition: 0.1s ease;
+}
+
+/*point the arrow upwards when the select box is open (active):*/
+.select-selected.select-arrow-active:after {
+    transform: translateY(-50%) rotate(-90deg);
+}
+
+/*style the items (options), including the selected item:*/
+.select-selected {
+    color: $primary;
+}
+
+.select-items div,
+.select-selected {
+    padding: 0 30px 0 10px;
+    border: 1px solid transparent;
+    border-color: transparent transparent rgba(0, 0, 0, 0.1) transparent;
+    cursor: pointer;
+    user-select: none;
+}
+
+/*style items (options):*/
+.select-items {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    right: 0;
+    text-align: center;
+    background-color: rgba($primary, 0.3);
+    backdrop-filter: blur(10px);
+    z-index: 99;
+
+    >div {
+        color: #ffffff;
+        padding: 5px 10px;
+    }
+}
+
+/*hide the items when the select box is closed:*/
+.select-hide {
+    display: none;
+}
+
+.select-items div:hover,
+.same-as-selected {
+    background-color: rgba(0, 0, 0, 0.1);
+}

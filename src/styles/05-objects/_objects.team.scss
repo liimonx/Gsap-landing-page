@@ -1,0 +1,57 @@
+.o-team {
+    position: relative;
+    padding-bottom: rem(220px);
+    overflow: hidden;
+
+    @include media-breakpoint-down(md) {
+        padding-bottom: rem(120px);
+    }
+
+    &__container {
+        @include make-container();
+        @include make-container-max-widths();
+    }
+
+    &__row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+
+        @include media-breakpoint-down(lg) {
+            align-items: center;
+        }
+
+    }
+
+    &__col {
+        width: 100%;
+
+        @include media-breakpoint-up(lg) {
+            width: 50%;
+        }
+
+
+        @include media-breakpoint-up(xl) {
+            &--heading {
+                width: rem(489px);
+                padding-top: 7rem;
+            }
+            &--content {
+                width: rem(1200px  - 489px);
+            }
+        }
+
+        @include media-breakpoint-up(xxl) {
+            &--heading {
+                width: 589px;
+                padding-top: rem(280px);
+            }
+            &--content {
+                width: rem(1326px  - 589px);
+            }
+        }
+
+
+
+    }
+}

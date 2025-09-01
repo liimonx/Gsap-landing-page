@@ -1,0 +1,8 @@
+.c-scrollbar{
+    z-index: 1010;
+
+    &_thumb {
+        background-color: $primary !important;
+    }
+
+}

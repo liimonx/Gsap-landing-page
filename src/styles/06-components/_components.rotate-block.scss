@@ -1,0 +1,47 @@
+.c-rotate-block {
+    position: relative;
+    width: rem(187.38px);
+    height: rem(187.38px);
+
+    background: #D8D8D8;
+    border-radius: 16px;
+    transform: rotate(-135deg);
+    transform-origin: center center;
+    overflow: hidden;
+    will-change: transform;
+
+    &__inner {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(135deg);
+        will-change: transform;
+    }
+
+    @include media-breakpoint-down(lg) {
+        width: rem(100px);
+        height: rem(100px);
+    }
+
+    @include media-breakpoint-down(xs) {
+        width: rem(90px);
+        height: rem(90px);
+    }
+
+    &--big {
+        width: rem(367px);
+        height: rem(367px);
+
+        @include media-breakpoint-down(lg) {
+            width: rem(200px);
+            height: rem(200px);
+        }
+
+        @include media-breakpoint-down(xs) {
+            width: rem(150px);
+            height: rem(150px);
+        }
+    }
+
+
+}

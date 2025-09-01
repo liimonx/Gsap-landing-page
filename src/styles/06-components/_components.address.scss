@@ -1,0 +1,49 @@
+.c-address {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+
+    &__list {
+        width: 100%;
+        display: flex;
+        list-style: none;
+        margin-bottom: 0;
+        padding-left: 0;
+
+        @include media-breakpoint-down(md) {
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+    }
+
+    &__item {
+        display: block;
+        width: 100%;
+        max-width: rem(170px);
+        flex: 0 0 auto;
+
+        @include media-breakpoint-up(lg) {
+            & + & {
+                margin-left: rem(20px);
+            }
+        }
+
+        @include media-breakpoint-down(md) {
+            margin-bottom: 10px;
+        }
+    }
+
+    &__name {
+        font-size: rem(23px);
+        line-height: rem(35px);
+        font-weight: $font-weight-bold;
+    }
+
+    &__number {
+        color: $primary;
+        font-size: rem(14px);
+        line-height: rem(24px);
+        font-weight: $font-weight-bold;
+    }
+}

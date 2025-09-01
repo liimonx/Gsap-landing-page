@@ -1,0 +1,58 @@
+.c-navbar {
+    $root: &;
+
+    display: flex;
+    align-items: center;
+
+    &__list {
+        display: flex;
+        align-items: center;
+        padding-left: 0;
+        margin-bottom: 0;
+        list-style: none;
+
+        @include media-breakpoint-down(md) {
+            flex-direction: column;
+            margin-top: rem(150px);
+        }
+    }
+
+    &__btn {
+        @include media-breakpoint-up(lg) {
+            margin-left: rem(69.64px);
+        }
+    }
+
+    &__item {
+        color: rgba($white, 0.3);
+        text-align: center;
+        cursor: pointer;
+        transition: 0.2s color;
+
+        &+& {
+            @include media-breakpoint-up(lg) {
+                margin-left: rem(60px);
+            }
+        }
+
+        @include media-breakpoint-down(md) {
+            margin-bottom: rem(20px);
+        }
+
+    }
+
+    &__item-count {
+        font-size: $font-size-sm;
+        line-height: rem(24px);
+        font-weight: $font-weight-bold;
+
+    }
+
+    &__item-text {
+        font-size: rem(23px);
+        line-height: rem(35px);
+        font-weight: $font-weight-bold;
+        height: rem(35px);
+        overflow: hidden;
+    }
+}

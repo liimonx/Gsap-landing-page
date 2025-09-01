@@ -1,0 +1,14 @@
+.c-preloader {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(90deg, #000000 0.05%, #4E0262 51.95%, #000000 100%);
+    z-index: 10200;
+    will-change: transform;
+
+    svg {
+        max-width: 100%;
+        height: auto;
+    }
+}

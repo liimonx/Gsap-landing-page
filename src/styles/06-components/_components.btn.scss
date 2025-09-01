@@ -1,0 +1,39 @@
+.c-btn {
+    $root: &;
+
+    position: relative;
+    width: rem(62px);
+    height: rem(62px);
+    display: grid;
+    place-items: center;
+    border-radius: rem(16px);
+    background: none;
+    text-decoration: inherit;
+    cursor: pointer;
+
+    @include media-breakpoint-down(md) {
+        height: 74px;
+    }
+
+    &__icon {
+        position: relative;
+        z-index: 2;
+    }
+
+    &__bg {
+        position: absolute;
+        inset: 0;
+
+
+    }
+
+    &__bg-rect {
+        will-change: transform;
+
+        @include media-breakpoint-down(md) {
+            width: 40px;
+            height: 40px;
+        }
+    }
+
+}
